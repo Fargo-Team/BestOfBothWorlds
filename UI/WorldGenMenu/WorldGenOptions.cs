@@ -115,7 +115,7 @@ namespace FargoSeeds.UI.WorldGenMenu
             // FREQUENCY
             AddFrequencySlider("CaveMultiplier", color, ItemID.StoneBlock, (value) => { CaveMultiplier = (int)value; });
             AddFrequencySlider("TreeMultiplier", color, 4765, (value) => { TreeMultiplier = (int)value; });
-            AddFrequencySlider("FloatingIslandMultiplier", color, 838, (value) => { FloatingIslandMultiplier = (int)value; });
+            //AddFrequencySlider("FloatingIslandMultiplier", color, 838, (value) => { FloatingIslandMultiplier = (int)value; });
             AddFrequencySlider("MarbleMultiplier", color, ItemID.Marble, (value) => { MarbleMultiplier = (int)value; });
             AddFrequencySlider("GraniteMultiplier", color, ItemID.Granite, (value) => { GraniteMultiplier = (int)value; });
             AddFrequencySlider("SpiderMultiplier", color, 952, (value) => { SpiderMultiplier = (int)value; });
@@ -127,7 +127,7 @@ namespace FargoSeeds.UI.WorldGenMenu
             AddFrequencySlider("LifeCrystalMultiplier", color, 29, (value) => { LifeCrystalMultiplier = (int)value; });
             AddFrequencySlider("StatueMultiplier", color, 52, (value) => { StatueMultiplier = (int)value; });
             AddFrequencySlider("TrapMultiplier", color, 539, (value) => { TrapMultiplier = (int)value; });
-            AddFrequencySlider("MicroMultiplier", color, ItemID.MinecartTrack, (value) => { MicroMultiplier = (int)value; });
+            //AddFrequencySlider("MicroMultiplier", color, ItemID.MinecartTrack, (value) => { MicroMultiplier = (int)value; });
 
             // EXPERIMENTAL
             header = Language.GetText(headerPath + "Experimental");
