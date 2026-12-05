@@ -135,7 +135,7 @@ namespace FargoSeeds.UI.WorldGenMenu
             AddToggle(header, "EvilSurface", color, 59, false, (value) => { EvilSurface = value; });
             AddToggle(header, "NoTraps", color, ItemID.DartTrap, false, (value) => { NoTraps = value; });
             AddToggle(header, "MushroomLayer", color, 183, false, (value) => { MushroomLayer = value; });
-            AddToggle(header, "RainbowCabins", color, ItemID.Paintbrush, false, (value) => { RainbowCabins = value; });
+            AddToggle(header, "RainbowCabins", color, ItemID.RainbowTorch, false, (value) => { RainbowCabins = value; });
             AddToggle(header, "PaintEverything", color, ItemID.Paintbrush, false, (value) => { PaintEverything = value; });
             AddToggle(header, "MahoganyTrees", color, 3360, false, (value) => { MahoganyTrees = value; });
             AddToggle(header, "UndergroundDungeon", color, ItemID.BlueBrick, false, (value) => { UndergroundDungeon = value; });

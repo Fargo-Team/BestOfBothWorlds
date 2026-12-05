@@ -112,7 +112,7 @@ LifeCrystalMultiplier: {
 }
 
 StatueMultiplier: {
-	Label: Statue
+	Label: Statues
 	Tooltip: Multiplies the amount of Statues that appear throughout the world.
 }
 
@@ -132,7 +132,7 @@ PotMultiplier: {
 }
 
 TrapMultiplier: {
-	Label: Trap
+	Label: Traps
 	Tooltip: Multiplies the amount of Traps that appear throughout the world.
 }
 
@@ -212,7 +212,7 @@ PaintEverything: {
 
 MahoganyTrees: {
 	Label: Mahogany Anywhere
-	Tooltip: Living Mahogany Trees can spawn anywhere throughout the surface. (From Drunk Seed)
+	Tooltip: Living Mahogany Trees can spawn anywhere throughout the caverns. (From Drunk Seed)
 }
 
 UndergroundDungeon: {
