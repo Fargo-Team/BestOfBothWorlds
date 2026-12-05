@@ -149,17 +149,19 @@ namespace FargoSeeds
                 finalCleanupIndex = getStepIndex(tasks, "Final Cleanup");
             }
 
-            int microIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Micro Biomes"));
+            //int microIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Micro Biomes"));
 
             if (WorldGenOptions.MahoganyTrees)
             {
+                int microIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Micro Biomes"));
+
                 tasks.Insert(microIndex, new PassLegacy("Toggle", ToggleDrunkSeedOn));
                 tasks.Insert(microIndex + 2, new PassLegacy("Toggle", ToggleDrunkSeedOff));
 
-                microIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Micro Biomes"));
+                //microIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Micro Biomes"));
             }
 
-            multiplyStep(tasks, microIndex, WorldGenOptions.MicroMultiplier);
+            //multiplyStep(tasks, microIndex, WorldGenOptions.MicroMultiplier);
 
             int cleanupIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Tile Cleanup"));
 
@@ -457,7 +459,7 @@ namespace FargoSeeds
                 tasks.Insert(mushroomPatchIndex, new PassLegacy("Surface Mushroom", surfaceMushroom));
             }
 
-            int floatingIslandHouseIndex = getStepIndex(tasks, "Floating Island Houses");
+            /*int floatingIslandHouseIndex = getStepIndex(tasks, "Floating Island Houses");
             int floatingIslandIndex = getStepIndex(tasks, "Floating Islands");
 
             if (WorldGenOptions.FloatingIslandMultiplier > 1)
@@ -477,7 +479,7 @@ namespace FargoSeeds
 
                 multiplyStep(tasks, floatingIslandIndex, multiplier);
                 multiplyStep(tasks, floatingIslandHouseIndex, multiplier);
-            }
+            }*/
 
             int desertIndex = getStepIndex(tasks, "Full Desert");
             multiplyStep(tasks, desertIndex, WorldConfig.Instance.DesertToggle ? 1 : 0);
