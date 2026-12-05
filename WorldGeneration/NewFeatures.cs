@@ -277,6 +277,7 @@ namespace FargoSeeds.WorldGeneration
             ushort[] checkTypes = [];
             ushort tileType = 0;
             ushort platformVariant = 0;
+            ushort ropeType = WorldGen.genRand.NextBool(5) ? TileID.WebRope : TileID.Rope;
             
             if (tile == TileID.Stone || tile == TileID.Dirt)
             {
@@ -294,12 +295,14 @@ namespace FargoSeeds.WorldGeneration
                 tileType = TileID.Mud;
                 checkTypes = [TileID.Mud, TileID.JungleGrass];
                 platformVariant = 2; // mahog
+                ropeType = TileID.VineRope;
             }
             else if (tile == TileID.HardenedSand || tile == TileID.Sandstone)
             {
                 tileType = TileID.Sandstone;
                 checkTypes = [TileID.HardenedSand, TileID.Sandstone];
                 platformVariant = 42; // sandstone
+                ropeType = TileID.SilkRope;
             }
 
             if (checkTypes.Length > 0)
@@ -385,7 +388,7 @@ namespace FargoSeeds.WorldGeneration
                 if (Main.tile[p].HasTile && Main.tile[p].TileType != TileID.Platforms)
                     break;
                 if (Main.tile[p].TileType != TileID.Platforms)
-                    WorldGen.PlaceTile(p.X, p.Y, TileID.Rope, mute: true);
+                    WorldGen.PlaceTile(p.X, p.Y, ropeType, mute: true);
             }
 
             // place grass
