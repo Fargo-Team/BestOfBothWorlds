@@ -76,7 +76,7 @@ namespace FargoSeeds.UI.WorldGenMenu
                 defaultValue,
                 action,
                 true,
-                [0, 5]
+                [0, 3]
                 );
         }
         internal void AddOptions()
