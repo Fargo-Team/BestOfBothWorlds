@@ -102,7 +102,7 @@ namespace FargoSeeds.UI.WorldGenMenu
 
             // VANILLA FEATURES
             header = Language.GetText(headerPath + "VanillaFeatures");
-            AddToggle(header, "BigHives", color, ItemID.Hive, souls, (value) => { BigHives = value; }, emode: true);
+            AddToggle(header, "BigHives", color, ItemID.Hive, souls, (value) => { BigHives = value; });
             AddToggle(header, "PyramidEntrance", color, 848, souls, (value) => { PyramidEntrance = value; }, emode: true);
             AddToggle(header, "OceanCaves", color, ItemID.Coral, false, (value) => { OceanCaves = value; });
             AddToggle(header, "LivingTrees", color, 832, false, (value) => { LivingTrees = value; });
