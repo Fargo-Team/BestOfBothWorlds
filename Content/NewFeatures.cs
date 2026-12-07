@@ -217,7 +217,7 @@ public static class NewFeatures
             }
         }
 
-        string path = "WorldGeneration/FishingShack";
+        string path = "Content/FishingShack";
         Mod mod = FargoSeeds.Mod;
         StructureHelper.API.Generator.GenerateStructure(path + extra, shackPos, mod);
         GenVars.structures?.AddProtectedStructure(rect, 20);
@@ -227,7 +227,7 @@ public static class NewFeatures
     {
         progress.Message = Language.GetTextValue("Mods.FargoSeeds.WorldGenMessages.FishingShacks");
 
-        string path = "WorldGeneration/FishingShack";
+        string path = "Content/FishingShack";
         Mod mod = FargoSeeds.Mod;
         if (FishingShackSize == Point16.Zero)
             FishingShackSize = StructureHelper.API.Generator.GetStructureDimensions(path + "_Base", mod);
@@ -757,7 +757,7 @@ public static class NewFeatures
     {
         progress.Message = Language.GetTextValue("Mods.FargoSeeds.WorldGenMessages.Graveyard");
 
-        string path = "WorldGeneration/Graveyard";
+        string path = "Content/Graveyard";
         Mod mod = FargoSeeds.Mod;
         if (GraveyardSize == Point16.Zero)
             GraveyardSize = StructureHelper.API.Generator.GetStructureDimensions(path, mod);
@@ -845,7 +845,7 @@ public static class NewFeatures
         }
 
 
-        string path = "WorldGeneration/Graveyard";
+        string path = "Content/Graveyard";
         Mod mod = FargoSeeds.Mod;
         StructureHelper.API.Generator.GenerateStructure(path, topLeft, mod);
         GenVars.structures?.AddProtectedStructure(rect, 2);
