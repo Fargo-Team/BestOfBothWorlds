@@ -732,7 +732,7 @@ public sealed class FargoWorldGen : ModSystem
 
         if (numMultiplier == 0)
         {
-            tasks.Remove(pass);
+            tasks[stepIndex].Disable();
         }
 
         for (int i = 1; i < numMultiplier; i++)
