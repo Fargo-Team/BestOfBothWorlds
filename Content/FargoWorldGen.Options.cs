@@ -34,40 +34,40 @@ public sealed class FargoWorldGenOptions : ModSystem
         AddBool(nameof(RemixUnderworld), ItemID.Hellstone, souls, value => { RemixUnderworld = value; }); // emode
 
         category = new WorldGenManager.Category(header_path + "VanillaFeatures", 2f);
-        AddBool(nameof(BigHives), ItemID.Hive, souls, value => { BigHives = value; });                    // emode
-        AddBool(nameof(PyramidEntrance), 848, souls, value => { PyramidEntrance = value; });              // emode
+        AddBool(nameof(PyramidEntrance), ItemID.PharaohsMask, souls, value => { PyramidEntrance = value; });              // emode
+        AddBool(nameof(BigHives), ItemID.Hive, false, value => { BigHives = value; });
         AddBool(nameof(OceanCaves), ItemID.Coral, false, value => { OceanCaves = value; });
-        AddBool(nameof(LivingTrees), 832, false, value => { LivingTrees = value; });
+        AddBool(nameof(LivingTrees), ItemID.LivingWoodWand, false, value => { LivingTrees = value; });
         AddBool(nameof(SurfaceMushroom), ItemID.GlowingMushroom, false, value => { SurfaceMushroom = value; });
         AddBool(nameof(SurfaceMarble), ItemID.MarbleBlock, false, value => { SurfaceMarble = value; });
         AddBool(nameof(SurfaceSpiders), ItemID.Cobweb, false, value => { SurfaceSpiders = value; });
-        AddBool(nameof(HugeTemple), 1153, false, value => { HugeTemple = value; });
+        AddBool(nameof(HugeTemple), ItemID.LihzahrdWatcherStatue, false, value => { HugeTemple = value; });
         AddBool(nameof(SecondShimmer), ItemID.BottomlessShimmerBucket, false, value => { SecondShimmer = value; });
 
         AddFreq(nameof(CaveMultiplier), ItemID.StoneBlock, value => { CaveMultiplier = (int)value; });
-        AddFreq(nameof(TreeMultiplier), 4765, value => { TreeMultiplier = (int)value; });
-        AddFreq(nameof(FloatingIslandMultiplier), 838, value => { FloatingIslandMultiplier = (int)value; });
+        AddFreq(nameof(TreeMultiplier), ItemID.TreeGlobe, value => { TreeMultiplier = (int)value; });
+        //AddFreq(nameof(FloatingIslandMultiplier), 838, value => { FloatingIslandMultiplier = (int)value; });
         AddFreq(nameof(MarbleMultiplier), ItemID.Marble, value => { MarbleMultiplier = (int)value; });
         AddFreq(nameof(GraniteMultiplier), ItemID.Granite, value => { GraniteMultiplier = (int)value; });
-        AddFreq(nameof(SpiderMultiplier), 952, value => { SpiderMultiplier = (int)value; });
+        AddFreq(nameof(SpiderMultiplier), ItemID.WebCoveredChest, value => { SpiderMultiplier = (int)value; });
         AddFreq(nameof(HiveMultiplier), ItemID.Hive, value => { HiveMultiplier = (int)value; });
-        AddFreq(nameof(OreMultiplier), 13, value => { OreMultiplier = (int)value; });
+        AddFreq(nameof(OreMultiplier), ItemID.GoldOre, value => { OreMultiplier = (int)value; });
         AddFreq(nameof(GemMultiplier), ItemID.Diamond, value => { GemMultiplier = (int)value; });
-        AddFreq(nameof(ChestMultiplier), 306, value => { ChestMultiplier = (int)value; });
+        AddFreq(nameof(ChestMultiplier), ItemID.GoldChest, value => { ChestMultiplier = (int)value; });
         AddFreq(nameof(PotMultiplier), ItemID.ObsidianVase, value => { PotMultiplier = (int)value; });
-        AddFreq(nameof(LifeCrystalMultiplier), 29, value => { LifeCrystalMultiplier = (int)value; });
-        AddFreq(nameof(StatueMultiplier), 52, value => { StatueMultiplier = (int)value; });
-        AddFreq(nameof(TrapMultiplier), 539, value => { TrapMultiplier = (int)value; });
-        AddFreq(nameof(MicroMultiplier), ItemID.MinecartTrack, value => { MicroMultiplier = (int)value; });
+        AddFreq(nameof(LifeCrystalMultiplier), ItemID.LifeCrystal, value => { LifeCrystalMultiplier = (int)value; });
+        AddFreq(nameof(StatueMultiplier), ItemID.AngelStatue, value => { StatueMultiplier = (int)value; });
+        AddFreq(nameof(TrapMultiplier), ItemID.DartTrap, value => { TrapMultiplier = (int)value; });
+        //AddFreq(nameof(MicroMultiplier), ItemID.MinecartTrack, value => { MicroMultiplier = (int)value; });
 
         category = new WorldGenManager.Category(header_path + "Experimental", 3f);
-        AddBool(nameof(SurfaceTemple), 1153, false, value => { SurfaceTemple = value; });
-        AddBool(nameof(EvilSurface), 59, false, value => { EvilSurface = value; });
+        AddBool(nameof(SurfaceTemple), ItemID.LihzahrdWatcherStatue, false, value => { SurfaceTemple = value; });
+        AddBool(nameof(EvilSurface), ItemID.CorruptSeeds, false, value => { EvilSurface = value; });
         AddBool(nameof(NoTraps), ItemID.DartTrap, false, value => { NoTraps = value; });
-        AddBool(nameof(MushroomLayer), 183, false, value => { MushroomLayer = value; });
-        AddBool(nameof(RainbowCabins), ItemID.Paintbrush, false, value => { RainbowCabins = value; });
+        AddBool(nameof(MushroomLayer), ItemID.GlowingMushroom, false, value => { MushroomLayer = value; });
+        AddBool(nameof(RainbowCabins), ItemID.RainbowTorch, false, value => { RainbowCabins = value; });
         AddBool(nameof(PaintEverything), ItemID.Paintbrush, false, value => { PaintEverything = value; });
-        AddBool(nameof(MahoganyTrees), 3360, false, value => { MahoganyTrees = value; });
+        AddBool(nameof(MahoganyTrees), ItemID.LivingMahoganyWand, false, value => { MahoganyTrees = value; });
         AddBool(nameof(UndergroundDungeon), ItemID.BlueBrick, false, value => { UndergroundDungeon = value; });
         AddBool(nameof(MarbleGraniteSwapped), ItemID.Marble, false, value => { MarbleGraniteSwapped = value; });
 
@@ -99,7 +99,7 @@ public sealed class FargoWorldGenOptions : ModSystem
                 1f,
                 0f,
                 0f,
-                5f,
+                3f,
                 true
             );
         }

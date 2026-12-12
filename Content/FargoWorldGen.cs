@@ -147,17 +147,18 @@ public sealed class FargoWorldGen : ModSystem
             finalCleanupIndex = getStepIndex(tasks, "Final Cleanup");
         }
 
-        int microIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Micro Biomes"));
+        //int microIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Micro Biomes"));
 
         if (MahoganyTrees)
         {
+            int microIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Micro Biomes"));
+
             tasks.Insert(microIndex, new PassLegacy("Toggle", ToggleDrunkSeedOn));
             tasks.Insert(microIndex + 2, new PassLegacy("Toggle", ToggleDrunkSeedOff));
-
-            microIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Micro Biomes"));
+            //microIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Micro Biomes"));
         }
 
-        multiplyStep(tasks, microIndex, MicroMultiplier);
+        //multiplyStep(tasks, microIndex, MicroMultiplier);
 
         int cleanupIndex = tasks.FindIndex(genPass => genPass.Name.Equals("Tile Cleanup"));
 
@@ -455,7 +456,7 @@ public sealed class FargoWorldGen : ModSystem
             tasks.Insert(mushroomPatchIndex, new PassLegacy("Surface Mushroom", surfaceMushroom));
         }
 
-        int floatingIslandHouseIndex = getStepIndex(tasks, "Floating Island Houses");
+        /*int floatingIslandHouseIndex = getStepIndex(tasks, "Floating Island Houses");
         int floatingIslandIndex = getStepIndex(tasks, "Floating Islands");
 
         if (FloatingIslandMultiplier > 1)
@@ -475,7 +476,7 @@ public sealed class FargoWorldGen : ModSystem
 
             multiplyStep(tasks, floatingIslandIndex, multiplier);
             multiplyStep(tasks, floatingIslandHouseIndex, multiplier);
-        }
+        }*/
 
         int desertIndex = getStepIndex(tasks, "Full Desert");
         multiplyStep(tasks, desertIndex, WorldConfig.Instance.DesertToggle ? 1 : 0);
