@@ -137,14 +137,14 @@ public sealed class WorldGenUIManager : ILoadable
         }
         sideTabs.Append(moddedTab);
 
-        presetContainer = new UIElement();
+        /*presetContainer = new UIElement();
         {
             presetContainer.Width.Set(300f, 0f);
 
             presetContainer.OnUpdate += PresetContainerOnUpdateUpdatePosition;
         }
 
-        AddPresets(presetContainer);
+        AddPresets(presetContainer);*/
 
         return;
 
@@ -207,7 +207,7 @@ public sealed class WorldGenUIManager : ILoadable
             infoPageContainer.Append(infoPage);
         }
 
-        creationUi!.RemoveChild(presetContainer);
+        //creationUi!.RemoveChild(presetContainer);
 
         entireContainer.Recalculate();
     }
@@ -240,7 +240,7 @@ public sealed class WorldGenUIManager : ILoadable
             infoPageContainer.Append(moddedInfoPage);
         }
 
-        creationUi!.Append(presetContainer);
+        //creationUi!.Append(presetContainer);
 
         entireContainer.Recalculate();
 

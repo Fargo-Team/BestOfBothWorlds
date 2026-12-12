@@ -91,7 +91,7 @@ public sealed class WorldGenManager : ILoadable
     {
         On_WorldGen.CreateNewWorld += CreateNewWorld_ApplyOptions;
 
-        LoadPresets();
+        //LoadPresets();
     }
 
     void ILoadable.Unload()
