@@ -1,24 +1,73 @@
-﻿using Iced.Intel;
-using Microsoft.Xna.Framework;
-using StructureHelper;
+﻿using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Reflection;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent.Biomes.CaveHouse;
 using Terraria.GameContent.Tile_Entities;
 using Terraria.ID;
 using Terraria.IO;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
-using static Terraria.GameContent.Animations.Actions.Sprites;
 
 namespace FargoSeeds.Content;
 
 public static class NewFeatures
 {
+    public static readonly FieldInfo? _protectedStructures_Info = typeof(StructureMap).GetField("_protectedStructures", BindingFlags.Instance | BindingFlags.NonPublic);
+    public static readonly FieldInfo? _lock_Info = typeof(StructureMap).GetField("_lock", BindingFlags.Instance | BindingFlags.NonPublic);
+    /// <summary>
+    /// Mirrors <see cref="StructureMap.CanPlace(Rectangle, int)"/> except with an actually working padding parameter.
+    /// </summary>
+    /// <param name="map"></param>
+    /// <param name="area"></param>
+    /// <param name="padding"> Padding is doubled before it's applied for extra safety.</param>
+    /// <returns></returns>
+    public static bool CanPlaceFixed(this StructureMap map, Rectangle area, int padding = 0) => map.CanPlaceFixed(area, TileID.Sets.GeneralPlacementTiles, padding);
+    /// <summary>
+    /// Mirrors <see cref="StructureMap.CanPlace(Rectangle, bool[], int)"/> except with an actually working padding parameter.
+    /// </summary>
+    /// <param name="map"></param>
+    /// <param name="area"></param>
+    /// <param name="validTiles"></param>
+    /// <param name="padding"> Padding is doubled before it's applied for extra safety.</param>
+    /// <returns></returns>
+    public static bool CanPlaceFixed(this StructureMap map, Rectangle area, bool[] validTiles, int padding = 0)
+    {
+        Debug.Assert(_lock_Info != null, _lock_Info.Name + " FieldInfo needs to be updated");
+        lock (_lock_Info.GetValue(map)!)
+        {
+            if (area.X - (padding * 2) < 0 || area.Y - (padding * 2) < 0 || area.X + area.Width + (padding * 2) > Main.maxTilesX - 1 || area.Y + area.Height + (padding * 2) > Main.maxTilesY - 1)
+                return false;
+
+            Rectangle rectangle = new(area.X - padding, area.Y - padding, area.Width + padding * 2, area.Height + padding * 2);
+            if (_protectedStructures_Info?.GetValue(map) is List<Rectangle> protectedStructures)
+            {
+                for (int i = 0; i < protectedStructures.Count; i++)
+                {
+                    if (rectangle.Intersects(protectedStructures[i]))
+                        return false;
+                }
+            }
+
+            for (int j = rectangle.X; j < rectangle.X + rectangle.Width; j++)
+            {
+                for (int k = rectangle.Y; k < rectangle.Y + rectangle.Height; k++)
+                {
+                    if (Main.tile[j, k].HasTile)
+                    {
+                        ushort type = Main.tile[j, k].TileType;
+                        if (!validTiles[type])
+                            return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+    }
     public static Point FindGround(Point p, bool allowPlatforms = false)
     {
         bool solid(Point po)
@@ -136,7 +185,7 @@ public static class NewFeatures
         if (WorldUtils.Find(new Point(rect.X - 2, rect.Y - 2), Searches.Chain(new Searches.Rectangle(rect.Width + 4, rect.Height + 4).RequireAll(mode: false), new Conditions.HasLava()), out var _))
             return false;
 
-        if (GenVars.structures != null && !GenVars.structures.CanPlace(rect, BlacklistedTiles, 10))
+        if (GenVars.structures != null && !GenVars.structures.CanPlaceFixed(rect, BlacklistedTiles, 10))
             return false;
 
         string extra = "_" + type.ToString();
@@ -196,7 +245,7 @@ public static class NewFeatures
                     WorldGen.SpreadGrass(i, j, TileID.Mud, TileID.JungleGrass);
                 }
             }
-                
+
         }
 
         // fill in frame
@@ -211,7 +260,7 @@ public static class NewFeatures
                     int num13 = TEItemFrame.Find(p.X, p.Y);
                     if (num13 != -1 && ((TEItemFrame)TileEntity.ByID[num13]).item.stack > 0)
                     {
-                            
+
                     }
                 }
             }
@@ -277,7 +326,7 @@ public static class NewFeatures
         ushort[] checkTypes = [];
         ushort tileType = 0;
         ushort platformVariant = 0;
-            
+
         if (tile == TileID.Stone || tile == TileID.Dirt)
         {
             tileType = TileID.Stone;
@@ -329,7 +378,7 @@ public static class NewFeatures
         if (WorldUtils.Find(new Point(rect.X - 2, rect.Y - 2), Searches.Chain(new Searches.Rectangle(rect.Width + 4, rect.Height + 4).RequireAll(mode: false), new Conditions.HasLava()), out var _))
             return false;
 
-        if (GenVars.structures != null && !GenVars.structures.CanPlace(rect, BlacklistedTiles, 10))
+        if (GenVars.structures != null && !GenVars.structures.CanPlaceFixed(rect, BlacklistedTiles, 10))
             return false;
         ShapeData shape = new();
 
@@ -352,7 +401,7 @@ public static class NewFeatures
         // dig out shaft
         float iter = 36;
         var shaftCenter = origin + new Point(sizeX / 2, topSectionHeight);
-            
+
         for (int i = 0; i < iter; i++)
         {
             float scaler = MathHelper.Lerp(0.6f, 0.32f, (float)i / iter);
@@ -475,7 +524,7 @@ public static class NewFeatures
         if (WorldUtils.Find(new Point(rect.X - 2, rect.Y - 2), Searches.Chain(new Searches.Rectangle(rect.Width + 4, rect.Height + 4).RequireAll(mode: false), new Conditions.HasLava()), out var _))
             return false;
 
-        if (GenVars.structures != null && !GenVars.structures.CanPlace(rect, BlacklistedTiles, 10))
+        if (GenVars.structures != null && !GenVars.structures.CanPlaceFixed(rect, BlacklistedTiles, 10))
             return false;
 
         ushort tile = Main.tile[center].TileType;
@@ -588,7 +637,7 @@ public static class NewFeatures
                         br = true;
                         break;
                     }
-                            
+
                 }
 
                 if (br)
@@ -678,7 +727,7 @@ public static class NewFeatures
         }
 
         // fix grass
-        if (tileType == TileID.Mud) 
+        if (tileType == TileID.Mud)
         {
             for (int i = origin.X - 5; i < origin.X + sizeX + 10; i++)
             {
@@ -727,14 +776,14 @@ public static class NewFeatures
             else
                 type = TileID.Sandstone;
 
-                
+
 
             for (int attempt = 0; attempt < attempts; attempt++)
             {
                 int x;
                 if (type == TileID.Stone)
                 {
-                        
+
                     x = i * xW;
                     x += WorldGen.genRand.Next(-(int)(xW * 0.6f), (int)(xW * 0.6f));
                 }
@@ -742,7 +791,7 @@ public static class NewFeatures
                 {
                     x = WorldGen.genRand.Next(500, Main.maxTilesX - 500);
                 }
-                         
+
                 int y = WorldGen.genRand.Next((int)(GenVars.rockLayerHigh), Main.maxTilesY - 400);
 
                 Point origin = new(x, y);
@@ -814,7 +863,7 @@ public static class NewFeatures
         Rectangle rect = new(topLeft.X, topLeft.Y, sizeX, sizeY);
 
         // other basic checks
-        if (GenVars.structures != null && !GenVars.structures.CanPlace(rect, TileID.Sets.GeneralPlacementTiles, 2))
+        if (GenVars.structures != null && !GenVars.structures.CanPlaceFixed(rect, 2))
             return false;
 
         // make sure there's enough graveyard to the left
@@ -885,7 +934,7 @@ public static class NewFeatures
                         WorldGen.KillTile(gravePointer.X - a, gravePointer.Y + b, noItem: true);
                     }
                 }
-                    
+
                 WorldGen.PlaceTile(gravePointer.X, gravePointer.Y + 1, TileID.Stone, mute: true);
                 WorldGen.PlaceTile(gravePointer.X - 1, gravePointer.Y + 1, TileID.Stone, mute: true);
 
@@ -908,7 +957,7 @@ public static class NewFeatures
                     WorldGen.PlaceWall(pointer.X, pointer.Y - 2, wall, true);
                 }
             }
-                    
+
         }
 
         return true;
