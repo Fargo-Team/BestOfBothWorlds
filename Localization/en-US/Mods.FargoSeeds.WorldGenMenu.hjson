@@ -12,6 +12,8 @@ Header: {
 
 Next: Next
 
+Reset: Reset Category
+
 FishingShacks: {
 	Label: Fishing Shacks
 	Tooltip: Adds new fishing shack structures throughout the underground.

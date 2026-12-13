@@ -1,8 +1,9 @@
-﻿using System;
-using FargoSeeds.Content;
+﻿using FargoSeeds.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoMod.Cil;
+using StructureHelper.Content.GUI;
+using System;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
@@ -465,6 +466,8 @@ public sealed class WorldGenUIManager : ILoadable
                     SoundEngine.PlaySound(in SoundID.MenuOpen);
                     WorldGenManager.ResetCategory(inner);
                 };
+
+                resetButton.OnUpdate += ResetButton_OnUpdate;
             }
             header.Append(resetButton);
 
@@ -510,6 +513,14 @@ public sealed class WorldGenUIManager : ILoadable
                     container.Append(right);
                 }
             }
+        }
+    }
+
+    private static void ResetButton_OnUpdate(UIElement affectedElement)
+    {
+        if (affectedElement.IsMouseHovering)
+        {
+            UICommon.TooltipMouseText(Mods.FargoSeeds.WorldGenMenu.Reset.GetTextValue());
         }
     }
 
