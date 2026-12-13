@@ -25,12 +25,12 @@ public sealed class WorldGenUIManager : ILoadable
         On_UIWorldCreation.SetupGamepadPoints += SetupGamepadPoints_TEMP_SkipGamepadPoints;
         On_UIWorldCreation.MakeBackAndCreatebuttons += MakeBackAndCreatebuttons_Detour;
         On_UIWorldCreation.Click_GoBack += Click_GoBack_Detour;
-        On_UIElement.Update += UIElement_Update_Detour;
         On_UIWorldCreation.Click_NamingAndCreating += Click_NamingAndCreating_Detour;
     }
 
     void ILoadable.Unload()
     { }
+
     private static UIWorldCreation? creationUi;
 
     private static UIElement? entireContainer;
@@ -54,36 +54,32 @@ public sealed class WorldGenUIManager : ILoadable
     private static float vanillaEntireHeight;
 
     private static UIElement? presetContainer;
+
     private UITextPanel<LocalizedText> createButton;
+
     private void Click_NamingAndCreating_Detour(On_UIWorldCreation.orig_Click_NamingAndCreating orig, UIWorldCreation self, UIMouseEvent evt, UIElement listeningElement)
     {
         if (moddedTab?.Enabled != true)
         {
             OpenModdedUI(null, moddedTab);
             SoundEngine.PlaySound(in SoundID.MenuOpen);
+
             return;
         }
+
         orig(self, evt, listeningElement);
     }
-    private void UIElement_Update_Detour(On_UIElement.orig_Update orig, UIElement self, GameTime gameTime)
-    {
-        if (self == createButton)
-        {
-            if (moddedTab?.Enabled == true)
-                createButton.SetText(Language.GetText("UI.Create"));
-            else
-                createButton.SetText(Language.GetText("Mods.FargoSeeds.WorldGenMenu.Next"));
-        }
-        orig(self, gameTime);
-    }
+
     private void Click_GoBack_Detour(On_UIWorldCreation.orig_Click_GoBack orig, UIWorldCreation self, UIMouseEvent evt, UIElement listeningElement)
     {
         if (moddedTab?.Enabled == true)
         {
             OpenVanillaUI(null, vanillaTab);
             SoundEngine.PlaySound(in SoundID.MenuOpen);
+
             return;
         }
+
         orig(self, evt, listeningElement);
     }
     private void MakeBackAndCreatebuttons_Detour(On_UIWorldCreation.orig_MakeBackAndCreatebuttons orig, UIWorldCreation self, UIElement outerContainer)
@@ -91,10 +87,27 @@ public sealed class WorldGenUIManager : ILoadable
         orig(self, outerContainer);
         foreach (var element in outerContainer.Children)
         {
-            if (element is UITextPanel<LocalizedText> panel && panel.Text.Equals(Language.GetTextValue("UI.Create")))
+            if (element is UITextPanel<LocalizedText> panel
+             && panel.Text.Equals(Language.GetTextValue("UI.Create")))
             {
                 createButton = panel;
+                createButton.OnUpdate += CreateButton_OnUpdate;
             }
+        }
+
+        return;
+
+        static void CreateButton_OnUpdate(UIElement affectedElement)
+        {
+            if (affectedElement is not UITextPanel<LocalizedText> panel)
+            {
+                return;
+            }
+
+            if (moddedTab?.Enabled == true)
+                panel.SetText(Language.GetText("UI.Create"));
+            else
+                panel.SetText(Language.GetText("Mods.FargoSeeds.WorldGenMenu.Next"));
         }
     }
 
