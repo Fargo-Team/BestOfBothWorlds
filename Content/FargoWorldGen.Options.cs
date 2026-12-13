@@ -35,8 +35,8 @@ public sealed class FargoWorldGenOptions : ModSystem
 
         category = new WorldGenManager.Category(header_path + "VanillaFeatures", 2f);
         AddBool(nameof(PyramidEntrance), ItemID.PharaohsMask, souls, value => { PyramidEntrance = value; });              // emode
-        AddBool(nameof(BigHives), ItemID.Hive, false, value => { BigHives = value; });
         AddBool(nameof(OceanCaves), ItemID.Coral, false, value => { OceanCaves = value; });
+        AddBool(nameof(BigHives), ItemID.Hive, false, value => { BigHives = value; });
         AddBool(nameof(LivingTrees), ItemID.LivingWoodWand, false, value => { LivingTrees = value; });
         AddBool(nameof(SurfaceMushroom), ItemID.GlowingMushroom, false, value => { SurfaceMushroom = value; });
         AddBool(nameof(SurfaceMarble), ItemID.MarbleBlock, false, value => { SurfaceMarble = value; });

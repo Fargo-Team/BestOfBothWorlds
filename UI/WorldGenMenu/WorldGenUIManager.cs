@@ -248,7 +248,7 @@ public sealed class WorldGenUIManager : ILoadable
 
         void BuildModdedInfoPage()
         {
-            const float description_height = 50;
+            const float description_height = 80;
 
             moddedInfoPage = new UIElement();
             {
