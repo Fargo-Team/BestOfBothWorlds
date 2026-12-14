@@ -97,7 +97,7 @@ public sealed class FargoWorldGenOptions : ModSystem
                 evt,
                 "Terraria/Images/Item_" + itemIconId,
                 1f,
-                0f,
+                1f,
                 0f,
                 3f,
                 true

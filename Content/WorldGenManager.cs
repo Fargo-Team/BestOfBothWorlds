@@ -44,7 +44,7 @@ public sealed class WorldGenManager : ILoadable
         );
     }
 
-    public static void AddSliderOption(Mod mod, string name, string description, Category category, Action<float> evt, string iconPath = "", float priority = 1f, float defaultValue = 0f, float min = 0f, float max = 1f, int segments = -1)
+    public static void AddSliderOption(Mod mod, string name, string description, Category category, Action<float> evt, string iconPath = "", float priority = 1f, float defaultValue = 1f, float min = 0f, float max = 1f, int segments = -1)
     {
         AddOption(
             new RangeOption(mod, name, description, priority, defaultValue, min, max, segments)
@@ -56,7 +56,7 @@ public sealed class WorldGenManager : ILoadable
         );
     }
 
-    public static void AddSliderOption(Mod mod, string name, string description, Category category, Action<float> evt, string iconPath = "", float priority = 1f, float defaultValue = 0f, float min = 0f, float max = 1f, bool intSlider = false)
+    public static void AddSliderOption(Mod mod, string name, string description, Category category, Action<float> evt, string iconPath = "", float priority = 1f, float defaultValue = 1f, float min = 0f, float max = 1f, bool intSlider = false)
     {
         AddSliderOption(mod, name, description, category, evt, iconPath, priority, defaultValue, min, max, intSlider ? (int)(max - min) : -1);
     }
