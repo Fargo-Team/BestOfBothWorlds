@@ -3,15 +3,15 @@ ModSetting: Модовые настройки мира
 EmodeTag: Рекомендуем для режима Вечность!
 
 Header: {
-	// NewFeatures: New Features
-	// Overhauls: Overhauls
-	// VanillaFeatures: Vanilla Features
-	// Frequency: Frequency
-	// Experimental: Experimental
+	NewFeatures: Новые особенности
+	Overhauls: Улучшения
+	VanillaFeatures: Ванильные особенности
+	Frequency: Частота появления
+	Experimental: Экспериментальные
 }
 
-Next: След.
-// Reset: Reset Category
+Next: Далее
+Reset: Сбросить настройки
 
 FishingShacks: {
 	Label: Рыбацкие лачуги
