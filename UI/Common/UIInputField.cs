@@ -106,6 +106,8 @@ public class UIInputField : UIElement
 
         PaddingLeft = 6f;
         PaddingRight = 6f;
+
+        InputHelpers.Clear();
     }
 
     /// <inheritdoc />
@@ -444,6 +446,11 @@ public static class InputHelpers
         {
             keyStroke.Append(key);
         }
+    }
+
+    public static void Clear()
+    {
+        keyStroke.Clear();
     }
 
     /// <summary>
