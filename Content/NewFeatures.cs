@@ -332,6 +332,8 @@ public static class NewFeatures
         {
             tileType = TileID.Stone;
             checkTypes = [TileID.Stone, TileID.Dirt];
+            if (origin.Y >= GenVars.lavaLine)
+                platformVariant = 43; // stone
         }
         else if (tile == TileID.IceBlock || tile == TileID.SnowBlock)
         {
