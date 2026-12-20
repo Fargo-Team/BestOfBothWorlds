@@ -794,10 +794,24 @@ public static class NewFeatures
                 }
                 else
                 {
-                    x = WorldGen.genRand.Next(500, Main.maxTilesX - 500);
+                    if (Main.maxTilesX - 500 <= 500)
+                    {
+                        x = Main.maxTilesX / 2;
+                    }
+                    else
+                    {
+                        x = WorldGen.genRand.Next(500, Main.maxTilesX - 500);
+                    }
                 }
-
-                int y = WorldGen.genRand.Next((int)(GenVars.rockLayerHigh), Main.maxTilesY - 400);
+                int y;
+                if (Main.maxTilesY - 400 <= GenVars.rockLayerHigh)
+                {
+                    y = (int)((Main.maxTilesY - GenVars.rockLayerHigh) / 2);
+                }
+                else
+                {
+                    y = WorldGen.genRand.Next((int)(GenVars.rockLayerHigh), Main.maxTilesY - 400);
+                }
 
                 Point origin = new(x, y);
                 if (TryPlaceGrandCavern(origin, type))
