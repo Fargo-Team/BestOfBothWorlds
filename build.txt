@@ -1,4 +1,4 @@
 displayName = Fargo's Best of Both Worlds
 author = Fargowilta
-version = 1.0
+version = 1.0.2
 dllReferences = StructureHelper
