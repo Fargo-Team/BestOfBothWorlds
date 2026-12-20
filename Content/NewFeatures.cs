@@ -454,7 +454,7 @@ public static class NewFeatures
             }
         }
 
-        GenVars.structures?.AddProtectedStructure(rect, 10);
+        GenVars.structures?.AddStructure(rect, 10);
 
         return true;
     }
