@@ -132,11 +132,11 @@ public sealed class FargoWorldGen : ModSystem
 
             
 
-        if (WorldConfig.Instance.HardModeOreMulti > 0)
+        /*if (WorldConfig.Instance.HardModeOreMulti > 0)
         {
             tasks.Insert(finalCleanupIndex, new PassLegacy("Hardmode Ore", spawnHardModeOre));
             finalCleanupIndex = getStepIndex(tasks, "Final Cleanup");
-        }
+        }*/
 
         //should be last final index one
         if (PaintEverything)
@@ -1048,7 +1048,7 @@ public sealed class FargoWorldGen : ModSystem
 
     }
 
-    private void spawnHardModeOre(GenerationProgress progress, GameConfiguration configuration)
+    /*private void spawnHardModeOre(GenerationProgress progress, GameConfiguration configuration)
     {
         for (int multi = 0; multi < WorldConfig.Instance.HardModeOreMulti; multi++)
         {
@@ -1145,7 +1145,7 @@ public sealed class FargoWorldGen : ModSystem
                 }
             }
         }
-    }
+    }*/
 
     private void randomSpawn(GenerationProgress progress, GameConfiguration configuration)
     {

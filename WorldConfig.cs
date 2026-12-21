@@ -80,12 +80,12 @@ class WorldConfig : ModConfig
     [DefaultValue(false)]
     public bool EarlyHardMode;
 
-    [Label("[i:364] HardMode Ore")]
+    /*[Label("[i:364] HardMode Ore")]
     [Increment(1)]
     [Range(0, 5)]
     [DefaultValue(0)]
     [Slider]
-    public int HardModeOreMulti;
+    public int HardModeOreMulti;*/ //fargo why
 
     [Label("[i:267] Spawn Location")]
     [DefaultValue(SpawnLocation.Normal)]
